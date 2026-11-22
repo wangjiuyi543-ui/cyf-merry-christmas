@@ -1,0 +1,6 @@
+/dist/
+node_modules/
+__pycache__/
+/src/convoy/build/
+.DS_Store
+Thumbs.db

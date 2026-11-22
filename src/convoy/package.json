@@ -1,0 +1,8 @@
+{
+  "name": "starlit-tree-convoy-tools",
+  "version": "1.0.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "scripts": { "unpack": "node unpack.cjs" },
+  "dependencies": { "meshoptimizer": "0.22.0", "three": "0.180.0" }
+}

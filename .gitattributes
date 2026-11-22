@@ -1,0 +1,4 @@
+* text=auto eol=lf
+*.glb binary
+hand-tracking/*.js -text -diff
+hand-tracking/LICENSE.txt -text
