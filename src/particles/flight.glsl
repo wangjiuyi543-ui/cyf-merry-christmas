@@ -35,6 +35,19 @@ vec3 flight(vec3 cloudPos,vec3 seat,vec2 grain,float clock,out float joined,out 
 vec3 cloudDrift(vec3 rest,float phase,float time){
   return vec3(sin(time*.63+phase+rest.y),cos(time*.49+phase),sin(time*.48+phase+rest.x))*.065;
 }
-vec3 seatDrift(vec3 rest,float phase,float time){
-  return vec3(sin(.6*time+phase+rest.y),cos(.47*time+phase),sin(.49*time+phase+rest.x))*.008;
+// Each deformation is a continuous field: neighbours share most of their
+// motion, so a strand can turn without losing the tiny grains along its rim.
+vec3 seatDrift(vec3 rest,float phase,float time,vec4 forms){
+  float y=rest.y, envelope=1.-smoothstep(4.6,5.68,y);
+  vec2 v=rest.xz;
+  float wave=sin(1.68*y-1.12*time+v.x);
+  float pleat=sin(2.54*v.x+1.72*v.y-.96*time+.86*y);
+  float tilt=.12*sin(.58*time+1.16*y);
+  float spin=dot(forms,vec4(.116*wave,.096*pleat,.13*sin(.46*time),tilt));
+  float c=cos(spin),s=sin(spin);
+  vec2 arc=mat2(c,s,-s,c)*v-v;
+  arc+=v*(forms.x*.032*wave+forms.y*.044*pleat+forms.z*.016*sin(time*.92));
+  float rise=dot(forms,vec4(.038*wave,.055*pleat,.012*wave,v.x*tilt*.53));
+  vec3 shimmer=vec3(sin(.6*time+phase+y),cos(.47*time+phase),sin(.49*time+phase+v.x));
+  return envelope*vec3(arc.x,rise,arc.y)+shimmer*(.005+.008*forms.y);
 }

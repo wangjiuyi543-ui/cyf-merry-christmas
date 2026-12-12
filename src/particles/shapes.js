@@ -15,12 +15,12 @@ function ribbon(rand) {
   const u = rand(), v = u<.25 ? -1+.035*fuzz(rand) : u<.44 ? 1+.035*fuzz(rand) : 2*rand()-1;
   const twist = 1.24+.72*Math.sin(a*.81+.4);
   const width = ((.31+.13*Math.sin(a+1))*Math.sqrt(envelope)+.035)*(.025+.975*smooth(t/.11));
-  const radial = r + width*v*Math.cos(twist)+.02*fuzz(rand);
-  const y = .43+5.08*t + width*v*Math.sin(twist) - .17*Math.sin(a)*envelope + .016*fuzz(rand);
+  const radial = r + width*v*Math.cos(twist)+.012*fuzz(rand);
+  const y = .43+5.08*t + width*v*Math.sin(twist) - .17*Math.sin(a)*envelope + .010*fuzz(rand);
   const p = orbit(radial, a+.032*v, y);
   const selvage = Math.abs(v)>.95;
   const thread = (.5+.5*Math.cos(v*32+a*.8))**6;
-  return [...p, selvage?.90:.28+.31*thread, selvage?.96:.75, selvage && rand()<.019?1:0];
+  return [...p, selvage?.93:.33+.41*thread, selvage?1.03:.81, selvage && rand()<.019?1:0];
 }
 
 function veil(rand) {
@@ -38,7 +38,7 @@ function veil(rand) {
   p[0] += .44*Math.sin(t*4.6)*bend;
   p[2] += .19*Math.sin(t*4.4-.8)*bend;
   const highlight = (.5+.5*pleat)**5, ray = (filament%9===0)?1:0;
-  return [...p,.13+.52*highlight+.25*ray+.13*(1-t),.58+.42*highlight+.13*ray,rand()<.005?1:0];
+  return [...p,.18+.49*highlight+.24*ray+.18*(1-t),.73+.45*highlight+.21*ray,rand()<.009?1:0];
 }
 
 function makeStarMap() {
@@ -86,9 +86,9 @@ function constellation(rand) {
     const [a,b]=map.edges[Math.floor(rand()*map.edges.length)];
     p=along(a,b,rand());
   }
-  const jitter=node?.033:facet?.025:.007;
+  const jitter=node?.024:facet?.039:.005;
   for(let k=0;k<3;k++)p[k]+=jitter*fuzz(rand);
-  return [...p, node?.88:facet?.29:.46, node?1.46:facet?.6:.64, node && rand()<.11?1:0];
+  return [...p, node?.88:facet?.29:.46, node?1.16:facet?.62:.62, node && rand()<.025?1:0];
 }
 
 // A five-orbit mobile. Tilt each ellipse about its own horizontal axis and thread
@@ -102,11 +102,16 @@ function starlitOrbits(rand) {
     const height=level/4, radius=1.87-1.38*height;
     const x=radius*Math.cos(angle), z=.83*radius*Math.sin(angle);
     const tilt=(level%2===0?1:-1)*(.27+.07*height);
-    const azimuth=level*2.40, thickness=.014+.010*rand();
+    const azimuth=level*2.40, thickness=.008+.009*rand();
     const depth=z*Math.cos(tilt);
     const px=x*Math.cos(azimuth)-depth*Math.sin(azimuth)+thickness*fuzz(rand);
     const py=.84+level*.94+z*Math.sin(tilt)+thickness*fuzz(rand);
     const pz=x*Math.sin(azimuth)+depth*Math.cos(azimuth)+thickness*fuzz(rand);
+    const echo=Math.sin(angle*3+level);
+    if(rand()<.19){
+      const radiusScale=1.083+.012*echo;
+      return [px*radiusScale,py+.085*echo,pz*radiusScale,.48,.51,0];
+    }
     const shine=(.5+.5*Math.cos(angle-azimuth))**5;
     return [px,py,pz,.55+.30*shine,.62+.23*shine,rand()<.011?1:0];
   }
@@ -114,9 +119,9 @@ function starlitOrbits(rand) {
   const t=knot?(1+Math.floor(7*rand()))/8:rand();
   const azimuth=tau*(1.45*t+.12), radius=1.22*(1-t)**.86;
   const p=orbit(radius,azimuth,.58+4.93*t);
-  const spread=knot?.042:.017;
+  const spread=knot?.031:.013;
   for(let axis=0;axis<3;axis++)p[axis]+=spread*fuzz(rand);
-  return [...p,knot?.95:.37,knot?1.15:.56,knot&&rand()<.10?1:0];
+  return [...p,knot?.95:.39,knot?1.05:.59,knot&&rand()<.027?1:0];
 }
 const options=[
   {id:'A',name:'星尘缎带', text:'四圈多的缎带紧密盘绕到树尖。', seed:87322,count:14200,sample:ribbon},
